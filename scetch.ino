@@ -39,36 +39,36 @@ static BLEUUID charNotifyUUID("0000ffe1-0000-1000-8000-00805f9b34fb");
 // -----------------------------------------------------------------------------
 
 // Єдиний стиль для всіх сторінок
-const String commonCSS = 
-"<style>"
-"body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }"
-".container { max-width: 800px; margin: 0 auto; background-color: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }"
-"h1 { color: #007bff; text-align: center; margin-bottom: 25px; font-size: 24px; }"
-"h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px; color: #444; font-size: 20px; }"
-"table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 15px; }"
-"th, td { border-bottom: 1px solid #eee; padding: 12px 10px; text-align: left; }"
-"th { background-color: #007bff; color: white; border-radius: 4px 4px 0 0; }"
-"tr:nth-child(even) { background-color: #f9f9fc; }"
-"tr:hover { background-color: #f1f1f1; }"
-/* Кнопки */
-".btn { display: inline-block; padding: 10px 20px; margin: 5px; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; transition: background-color 0.3s; }"
-".btn-block { display: block; width: 100%; box-sizing: border-box; margin: 10px 0; }"
-".btn-sm { padding: 6px 12px; font-size: 12px; }"
-".btn-primary { background-color: #007bff; color: white; }" /* Синій */
-".btn-primary:hover { background-color: #0056b3; }"
-".btn-success { background-color: #28a745; color: white; }" /* Зелений */
-".btn-success:hover { background-color: #218838; }"
-".btn-danger { background-color: #dc3545; color: white; }"  /* Червоний */
-".btn-danger:hover { background-color: #c82333; }"
-".btn-secondary { background-color: #6c757d; color: white; }" /* Сірий */
-".btn-secondary:hover { background-color: #5a6268; }"
-/* Інпути */
-"input[type='number'], input[type='text'], input[type='file'] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }"
-".nav-bar { text-align: center; margin-bottom: 20px; }"
-".status-connected { color: #28a745; font-weight: bold; }"
-".status-disconnected { color: #dc3545; font-weight: bold; }"
-".footer { margin-top: 30px; text-align: center; font-size: 12px; color: #888; }"
-"</style>";
+const String commonCSS =
+  "<style>"
+  "body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }"
+  ".container { max-width: 800px; margin: 0 auto; background-color: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }"
+  "h1 { color: #007bff; text-align: center; margin-bottom: 25px; font-size: 24px; }"
+  "h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px; color: #444; font-size: 20px; }"
+  "table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 15px; }"
+  "th, td { border-bottom: 1px solid #eee; padding: 12px 10px; text-align: left; }"
+  "th { background-color: #007bff; color: white; border-radius: 4px 4px 0 0; }"
+  "tr:nth-child(even) { background-color: #f9f9fc; }"
+  "tr:hover { background-color: #f1f1f1; }"
+  /* Кнопки */
+  ".btn { display: inline-block; padding: 10px 20px; margin: 5px; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; transition: background-color 0.3s; }"
+  ".btn-block { display: block; width: 100%; box-sizing: border-box; margin: 10px 0; }"
+  ".btn-sm { padding: 6px 12px; font-size: 12px; }"
+  ".btn-primary { background-color: #007bff; color: white; }" /* Синій */
+  ".btn-primary:hover { background-color: #0056b3; }"
+  ".btn-success { background-color: #28a745; color: white; }" /* Зелений */
+  ".btn-success:hover { background-color: #218838; }"
+  ".btn-danger { background-color: #dc3545; color: white; }" /* Червоний */
+  ".btn-danger:hover { background-color: #c82333; }"
+  ".btn-secondary { background-color: #6c757d; color: white; }" /* Сірий */
+  ".btn-secondary:hover { background-color: #5a6268; }"
+  /* Інпути */
+  "input[type='number'], input[type='text'], input[type='file'] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }"
+  ".nav-bar { text-align: center; margin-bottom: 20px; }"
+  ".status-connected { color: #28a745; font-weight: bold; }"
+  ".status-disconnected { color: #dc3545; font-weight: bold; }"
+  ".footer { margin-top: 30px; text-align: center; font-size: 12px; color: #888; }"
+  "</style>";
 
 String getPageHeader(String title) {
   String h = "<!DOCTYPE html><html><head><meta charset='UTF-8'>";
@@ -306,7 +306,8 @@ void processBMSFrame(uint8_t* pData, size_t length) {
     received_start = true;
     for (int i = 0; i < length; i++) receivedBytes[frame++] = pData[i];
   } else if (received_start) {
-    for (int i = 0; i < length; i++) if (frame < 385) receivedBytes[frame++] = pData[i];
+    for (int i = 0; i < length; i++)
+      if (frame < 385) receivedBytes[frame++] = pData[i];
     received_complete = true;
   }
 }
@@ -321,7 +322,9 @@ static void notifyCallback(BLERemoteCharacteristic* pBLERemoteCharacteristic, ui
 // -----------------------------------------------------------------------------
 
 class MyClientCallback : public BLEClientCallbacks {
-  void onConnect(BLEClient* pClient) { isConnected = true; }
+  void onConnect(BLEClient* pClient) {
+    isConnected = true;
+  }
   void onDisconnect(BLEClient* pClient) {
     isConnected = false;
     deviceFound = false;
@@ -399,7 +402,10 @@ bool connectToServer(BLEAddress address) {
 // -----------------------------------------------------------------------------
 
 void handleData() {
-  if (!isConnected) { server.send(503, "text/plain", "Not Connected"); return; }
+  if (!isConnected) {
+    server.send(503, "text/plain", "Not Connected");
+    return;
+  }
   String json = "{";
   json += "\"volt\":" + String(G_data.Battery_Voltage, 2) + ",";
   json += "\"curr\":" + String(G_data.Charge_Current, 2) + ",";
@@ -412,7 +418,7 @@ void handleData() {
   json += "\"bal_curr\":" + String(G_data.Balance_Curr, 3) + ",";
   json += "\"cells\":[";
   int count = (G_settings.cell_count > 0) ? G_settings.cell_count : 16;
-  if(count > 32) count = 32;
+  if (count > 32) count = 32;
   for (int i = 0; i < count; i++) {
     json += String(G_data.cellVoltage[i], 3);
     if (i < count - 1) json += ",";
@@ -429,18 +435,39 @@ void handleData() {
 
 void handleRoot() {
   String html = getPageHeader("Дані Jikong BMS");
-  
+
   // AJAX SCRIPT
   html += "<script>";
   html += "function updateData() {";
   html += "  fetch('/data').then(response => response.json()).then(data => {";
   html += "    document.getElementById('val_volt').innerText = data.volt.toFixed(2);";
-  html += "    document.getElementById('val_curr').innerText = data.curr.toFixed(2);";
-  html += "    document.getElementById('val_pow').innerText = data.pow.toFixed(2);";
+  html += "    const currElem = document.getElementById('val_curr');";
+  html += "    const powElem = document.getElementById('val_pow');";
+  // Установка значений
+  html += "    currElem.innerText = data.curr.toFixed(2);";
+  html += "    powElem.innerText = data.pow.toFixed(2);";
+  // Логика цвета для тока (curr)
+  html += "    currElem.style.color = data.curr >= 0 ? 'red' : 'blue';";
+  // Логика цвета для мощности (pow)
+  html += "    powElem.style.color = data.pow >= 0 ? 'red' : 'blue';";
+
   html += "    document.getElementById('val_soc').innerText = data.soc;";
   html += "    document.getElementById('val_delta').innerText = data.delta.toFixed(3);";
+
+  html += "    function getTempColor(t) {";
+  html += "        if (t > 30) return '#ff0000';";   // Ярко-красный (жара)
+  html += "        if (t > 0)  return '#ff8c00';";   // Оранжевый (тепло)
+  html += "        if (t > -5) return '#00bfff';";   // Голубой (легкий минус)
+  html += "        if (t > -10) return '#0000ff';";  // Синий (мороз)
+  html += "        return '#4b0082';";               // Индиго/Фиолетовый (сильный холод)
+  html += "    }";
+  // Применение к T1
   html += "    document.getElementById('val_t1').innerText = data.t1.toFixed(1);";
+  html += "    document.getElementById('val_t1').style.color = getTempColor(data.t1);";
+  // Применение к T2
   html += "    document.getElementById('val_t2').innerText = data.t2.toFixed(1);";
+  html += "    document.getElementById('val_t2').style.color = getTempColor(data.t2);";
+
   html += "    document.getElementById('val_mos').innerText = data.mos.toFixed(1);";
   html += "    document.getElementById('val_bal_curr').innerText = data.bal_curr.toFixed(3);";
   html += "    if(data.cells) {";
@@ -453,9 +480,9 @@ void handleRoot() {
   html += "    }";
   html += "  }).catch(e => console.log('Wait...', e));";
   html += "}";
-  html += "setInterval(updateData, 2000);"; 
+  html += "setInterval(updateData, 2000);";
   html += "</script>";
-  
+
   html += "<h1>⚡️ Дані Jikong BMS</h1>";
 
   // NAVIGATION & STATUS
@@ -486,7 +513,7 @@ void handleRoot() {
     html += "<tr><td>Temp T1</td><td><span id='val_t1'>" + String(G_data.Battery_T1, 1) + "</span></td><td>°C</td></tr>";
     html += "<tr><td>Temp T2</td><td><span id='val_t2'>" + String(G_data.Battery_T2, 1) + "</span></td><td>°C</td></tr>";
     html += "<tr><td>Temp MOS</td><td><span id='val_mos'>" + String(G_data.MOS_Temp, 1) + "</span></td><td>°C</td></tr>";
-    
+
     // CONTROL SWITCHES
     html += "<tr><td>Заряд</td><td>" + String(G_data.Charge ? "🟢 ON" : "🔴 OFF") + "</td><td>";
     if (G_data.Charge) html += "<a href='/charge_off' class='btn btn-danger btn-sm'>ВИМК</a>";
@@ -533,10 +560,10 @@ void handleInfo() {
   if (!parseinfo) {
     // Якщо даних немає, запитуємо їх у BMS (команда 0x97 - Device Info)
     writeRegister(0x97, 0, 0);
-    
+
     // Встановлюємо заголовок Refresh, щоб браузер оновив сторінку через 2 секунди
     server.sendHeader("Refresh", "3");
-    
+
     String html = getPageHeader("Завантаження...");
     html += "<h1>⏳ Очікування даних</h1>";
     html += "<div class='container' style='text-align:center;'>";
@@ -545,7 +572,7 @@ void handleInfo() {
     html += "<div class='nav-bar'><a href='/' class='btn btn-secondary'>◀️ На головну</a></div>";
     html += "</div>";
     html += getPageFooter();
-    
+
     server.send(200, "text/html; charset=UTF-8", html);
     return;
   }
@@ -554,32 +581,36 @@ void handleInfo() {
   String html = getPageHeader("Інформація про пристрій");
   html += "<h1>ℹ️ Інформація</h1>";
   html += "<div class='nav-bar'><a href='/' class='btn btn-secondary'>◀️ На головну</a></div>";
-  
+
   html += "<table>";
   html += "<tr><th>Параметр</th><th>Значення</th></tr>";
-  
+
   html += "<tr><td>Ім'я пристрою</td><td>" + String(G_info.deviceName.c_str()) + "</td></tr>";
   html += "<tr><td>Vendor ID</td><td>" + String(G_info.vendorID.c_str()) + "</td></tr>";
   html += "<tr><td>Серійний номер</td><td>" + String(G_info.serialNumber.c_str()) + "</td></tr>";
   html += "<tr><td>Дата виготовлення</td><td>" + String(G_info.manufacturingDate.c_str()) + "</td></tr>";
-  
+
   html += "<tr><td>Версія HW</td><td>" + String(G_info.hardwareVersion.c_str()) + "</td></tr>";
   html += "<tr><td>Версія SW</td><td>" + String(G_info.softwareVersion.c_str()) + "</td></tr>";
-  
+
   html += "<tr><td>Дані користувача</td><td>" + String(G_info.userData.c_str()) + "</td></tr>";
   html += "<tr><td>Пароль пристрою</td><td>" + String(G_info.devicePasscode.c_str()) + "</td></tr>";
   html += "<tr><td>Пароль входу</td><td>" + String(G_info.passcode.c_str()) + "</td></tr>";
   html += "<tr><td>Пароль налаштувань</td><td>" + String(G_info.setupPasscode.c_str()) + "</td></tr>";
-  
+
   html += "</table>";
   html += getPageFooter();
-  
+
   server.send(200, "text/html; charset=UTF-8", html);
 }
 
 void handleSettings() {
-  if (!isConnected) { server.sendHeader("Location", "/"); server.send(302, "text/plain", "Redirecting..."); return; }
-  
+  if (!isConnected) {
+    server.sendHeader("Location", "/");
+    server.send(302, "text/plain", "Redirecting...");
+    return;
+  }
+
   server.setContentLength(CONTENT_LENGTH_UNKNOWN);
   server.send(200, "text/html", "");
 
@@ -588,14 +619,14 @@ void handleSettings() {
   chunk += "<h1>⚙️ Налаштування</h1>";
   chunk += "<div class='nav-bar'><a href='/' class='btn btn-secondary'>◀️ На головну</a></div>";
   chunk += "<form method='POST' action='/settings_update'>";
-  
+
   server.sendContent(chunk);
   chunk = "";
 
-  // Helper macro for settings rows
-  #define S_ROW(label, val, name, step, min, max) \
-    chunk += "<tr><td>" label "</td><td>" + String(val) + "</td>"; \
-    chunk += "<td><input type='number' name='" name "' value='" + String(val) + "' step='" step "' min='" min "' max='" max "'></td></tr>";
+// Helper macro for settings rows
+#define S_ROW(label, val, name, step, min, max) \
+  chunk += "<tr><td>" label "</td><td>" + String(val) + "</td>"; \
+  chunk += "<td><input type='number' name='" name "' value='" + String(val) + "' step='" step "' min='" min "' max='" max "'></td></tr>";
 
   // CHUNK 2: Main
   chunk += "<h2>🔋 Батарея</h2><table>";
@@ -603,7 +634,8 @@ void handleSettings() {
   S_ROW("Кількість комірок", G_settings.cell_count, "cell_count", "1", "1", "32");
   S_ROW("Режим BMS", G_settings.bms_mode, "bms_mode", "1", "0", "255");
   chunk += "</table>";
-  server.sendContent(chunk); chunk = "";
+  server.sendContent(chunk);
+  chunk = "";
 
   // CHUNK 3: Voltages
   chunk += "<h2>⚡ Напруги (V)</h2><table>";
@@ -613,7 +645,8 @@ void handleSettings() {
   S_ROW("Відновлення UVP", G_settings.cell_voltage_undervoltage_recovery, "cell_voltage_undervoltage_recovery", "0.001", "0", "5");
   S_ROW("Вимкнення (Off)", G_settings.power_off_voltage, "power_off_voltage", "0.001", "0", "5");
   chunk += "</table>";
-  server.sendContent(chunk); chunk = "";
+  server.sendContent(chunk);
+  chunk = "";
 
   // CHUNK 4: Charging
   chunk += "<h2>🔌 Зарядні (V)</h2><table>";
@@ -621,7 +654,8 @@ void handleSettings() {
   S_ROW("Номінальна", G_settings.nominal_voltage, "nominal_voltage", "0.001", "0", "5");
   S_ROW("Float Charge", G_settings.float_charge_voltage, "float_charge_voltage", "0.001", "0", "5");
   chunk += "</table>";
-  server.sendContent(chunk); chunk = "";
+  server.sendContent(chunk);
+  chunk = "";
 
   // CHUNK 5: Balancing
   chunk += "<h2>⚖️ Балансування</h2><table>";
@@ -630,7 +664,8 @@ void handleSettings() {
   S_ROW("Макс. струм (A)", G_settings.max_balance_current, "max_balance_current", "0.001", "0", "5");
   S_ROW("Точність (V)", G_settings.balance_precision, "balance_precision", "0.001", "0", "1");
   chunk += "</table>";
-  server.sendContent(chunk); chunk = "";
+  server.sendContent(chunk);
+  chunk = "";
 
   // CHUNK 6: Current/Delay
   chunk += "<h2>⏱ Струми та Затримки</h2><table>";
@@ -641,7 +676,8 @@ void handleSettings() {
   S_ROW("Затримка OCP Discharge", G_settings.discharge_overcurrent_protection_delay, "discharge_overcurrent_protection_delay", "1", "0", "65535");
   S_ROW("Відновлення OCP Discharge", G_settings.discharge_overcurrent_protection_recovery_time, "discharge_overcurrent_protection_recovery_time", "1", "0", "65535");
   chunk += "</table>";
-  server.sendContent(chunk); chunk = "";
+  server.sendContent(chunk);
+  chunk = "";
 
   // CHUNK 7: Temps
   chunk += "<h2>🌡 Температури (°C)</h2><table>";
@@ -652,7 +688,8 @@ void handleSettings() {
   S_ROW("Fan ON", G_settings.fan_on_temperature, "fan_on_temperature", "0.1", "0", "100");
   S_ROW("Fan OFF", G_settings.fan_off_temperature, "fan_off_temperature", "0.1", "0", "100");
   chunk += "</table>";
-  server.sendContent(chunk); chunk = "";
+  server.sendContent(chunk);
+  chunk = "";
 
   chunk += "<button type='submit' class='btn btn-primary btn-block'>💾 ЗБЕРЕГТИ ЗМІНИ</button>";
   chunk += "</form>";
@@ -706,7 +743,8 @@ void handleUpdateUpload() {
   } else if (upload.status == UPLOAD_FILE_END) {
     if (Update.end(true)) {
       server.send(200, "text/plain", "Success. Restarting...");
-      delay(100); ESP.restart();
+      delay(100);
+      ESP.restart();
     } else {
       server.send(500, "text/plain", "Update Failed");
     }
@@ -714,57 +752,98 @@ void handleUpdateUpload() {
 }
 
 void handleSettingsUpdate() {
-  if (!isConnected) { server.send(403, "text/plain", "Not connected"); return; }
-  
+  if (!isConnected) {
+    server.send(403, "text/plain", "Not connected");
+    return;
+  }
+
   // Mapping of form args to registers (Simplified for brevity, ensure all are covered)
-  // Voltage 
-  if(server.hasArg("cell_voltage_overvoltage_protection")) writeRegister(0x0C, (uint32_t)(server.arg("cell_voltage_overvoltage_protection").toFloat() * 1000), 4);
-  if(server.hasArg("cell_voltage_overvoltage_recovery")) writeRegister(0x0D, (uint32_t)(server.arg("cell_voltage_overvoltage_recovery").toFloat() * 1000), 4);
-  if(server.hasArg("cell_voltage_undervoltage_protection")) writeRegister(0x0A, (uint32_t)(server.arg("cell_voltage_undervoltage_protection").toFloat() * 1000), 4);
-  if(server.hasArg("cell_voltage_undervoltage_recovery")) writeRegister(0x0B, (uint32_t)(server.arg("cell_voltage_undervoltage_recovery").toFloat() * 1000), 4);
-  if(server.hasArg("balance_trigger_voltage")) writeRegister(0x0E, (uint32_t)(server.arg("balance_trigger_voltage").toFloat() * 1000), 4);
-  if(server.hasArg("power_off_voltage")) writeRegister(0x14, (uint32_t)(server.arg("power_off_voltage").toFloat() * 1000), 4);
-  
+  // Voltage
+  if (server.hasArg("cell_voltage_overvoltage_protection")) writeRegister(0x0C, (uint32_t)(server.arg("cell_voltage_overvoltage_protection").toFloat() * 1000), 4);
+  if (server.hasArg("cell_voltage_overvoltage_recovery")) writeRegister(0x0D, (uint32_t)(server.arg("cell_voltage_overvoltage_recovery").toFloat() * 1000), 4);
+  if (server.hasArg("cell_voltage_undervoltage_protection")) writeRegister(0x0A, (uint32_t)(server.arg("cell_voltage_undervoltage_protection").toFloat() * 1000), 4);
+  if (server.hasArg("cell_voltage_undervoltage_recovery")) writeRegister(0x0B, (uint32_t)(server.arg("cell_voltage_undervoltage_recovery").toFloat() * 1000), 4);
+  if (server.hasArg("balance_trigger_voltage")) writeRegister(0x0E, (uint32_t)(server.arg("balance_trigger_voltage").toFloat() * 1000), 4);
+  if (server.hasArg("power_off_voltage")) writeRegister(0x14, (uint32_t)(server.arg("power_off_voltage").toFloat() * 1000), 4);
+
   // Capacity & Current
-  if(server.hasArg("total_battery_capacity")) writeRegister(0x41, (uint32_t)(server.arg("total_battery_capacity").toFloat() * 1000), 4);
-  if(server.hasArg("cell_count")) writeRegister(0x27, (uint32_t)server.arg("cell_count").toInt(), 4);
-  if(server.hasArg("max_charge_current")) writeRegister(0x15, (uint32_t)(server.arg("max_charge_current").toFloat() * 1000), 4);
-  if(server.hasArg("max_discharge_current")) writeRegister(0x18, (uint32_t)(server.arg("max_discharge_current").toFloat() * 1000), 4);
-  
+  if (server.hasArg("total_battery_capacity")) writeRegister(0x41, (uint32_t)(server.arg("total_battery_capacity").toFloat() * 1000), 4);
+  if (server.hasArg("cell_count")) writeRegister(0x27, (uint32_t)server.arg("cell_count").toInt(), 4);
+  if (server.hasArg("max_charge_current")) writeRegister(0x15, (uint32_t)(server.arg("max_charge_current").toFloat() * 1000), 4);
+  if (server.hasArg("max_discharge_current")) writeRegister(0x18, (uint32_t)(server.arg("max_discharge_current").toFloat() * 1000), 4);
+
   // Apply delays (using loops or direct calls as in previous sketch - simplified here for readability)
   // ... (Include all other writeRegister calls from original sketch here) ...
-  // Note: For brevity in this response, I assume you kept the write logic. 
+  // Note: For brevity in this response, I assume you kept the write logic.
   // IMPORTANT: Paste the full logic from the previous code block for handleSettingsUpdate here.
-  
+
   // Re-pasting the critical ones for functionality:
   if (server.hasArg("max_balance_current")) writeRegister(0x1C, (uint32_t)(server.arg("max_balance_current").toFloat() * 1000), 0x04);
   if (server.hasArg("fan_on_temperature")) writeRegister(0x3E, (uint32_t)(server.arg("fan_on_temperature").toFloat() * 10), 0x04);
 
-  parsesettings = false; // Trigger re-read
+  parsesettings = false;  // Trigger re-read
   server.sendHeader("Location", "/");
   server.send(302, "text/plain", "Saved.");
 }
 
-void handleChargeOn() { if(isConnected) writeRegister(0x1D, 1, 4); delay(200); server.sendHeader("Location", "/"); server.send(302, "text/plain", "ok"); }
-void handleChargeOff() { if(isConnected) writeRegister(0x1D, 0, 4); delay(200); server.sendHeader("Location", "/"); server.send(302, "text/plain", "ok"); }
-void handleDischargeOn() { if(isConnected) writeRegister(0x1E, 1, 4); delay(200); server.sendHeader("Location", "/"); server.send(302, "text/plain", "ok"); }
-void handleDischargeOff() { if(isConnected) writeRegister(0x1E, 0, 4); delay(200); server.sendHeader("Location", "/"); server.send(302, "text/plain", "ok"); }
-void handleBalanceOn() { if(isConnected) writeRegister(0x1F, 1, 4); delay(200); server.sendHeader("Location", "/"); server.send(302, "text/plain", "ok"); }
-void handleBalanceOff() { if(isConnected) writeRegister(0x1F, 0, 4); delay(200); server.sendHeader("Location", "/"); server.send(302, "text/plain", "ok"); }
-void handleSelectDevice() { handleScan(); }
+void handleChargeOn() {
+  if (isConnected) writeRegister(0x1D, 1, 4);
+  delay(200);
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "ok");
+}
+void handleChargeOff() {
+  if (isConnected) writeRegister(0x1D, 0, 4);
+  delay(200);
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "ok");
+}
+void handleDischargeOn() {
+  if (isConnected) writeRegister(0x1E, 1, 4);
+  delay(200);
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "ok");
+}
+void handleDischargeOff() {
+  if (isConnected) writeRegister(0x1E, 0, 4);
+  delay(200);
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "ok");
+}
+void handleBalanceOn() {
+  if (isConnected) writeRegister(0x1F, 1, 4);
+  delay(200);
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "ok");
+}
+void handleBalanceOff() {
+  if (isConnected) writeRegister(0x1F, 0, 4);
+  delay(200);
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "ok");
+}
+void handleSelectDevice() {
+  handleScan();
+}
 void handleConnect() {
   if (server.hasArg("mac")) {
     std::string mac = server.arg("mac").c_str();
     if (foundDevices.find(mac) != foundDevices.end()) {
       pBmsDevice = foundDevices[mac].pAdvertisedDevice;
       if (connectToServer(pBmsDevice->getAddress())) {
-        server.sendHeader("Location", "/"); server.send(302, "text/plain", "Connected"); return;
+        server.sendHeader("Location", "/");
+        server.send(302, "text/plain", "Connected");
+        return;
       }
     }
   }
   server.send(500, "text/plain", "Connect failed");
 }
-void handleDisconnect() { if (pClient) pClient->disconnect(); server.sendHeader("Location", "/"); server.send(302, "text/plain", "Disconnected"); }
+void handleDisconnect() {
+  if (pClient) pClient->disconnect();
+  server.sendHeader("Location", "/");
+  server.send(302, "text/plain", "Disconnected");
+}
 
 
 // -----------------------------------------------------------------------------
@@ -775,7 +854,10 @@ void init_wifi() {
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password);
   Serial.print("Connecting WiFi");
-  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
   Serial.println("\nIP: " + WiFi.localIP().toString());
 }
 
@@ -793,11 +875,14 @@ void setup() {
   server.on("/update", HTTP_GET, handleUpdate);
   server.on("/update", HTTP_POST, handleUpdate, handleUpdateUpload);
   server.on("/settings_update", HTTP_POST, handleSettingsUpdate);
-  
+
   // Toggles
-  server.on("/charge_on", handleChargeOn); server.on("/charge_off", handleChargeOff);
-  server.on("/discharge_on", handleDischargeOn); server.on("/discharge_off", handleDischargeOff);
-  server.on("/balance_on", handleBalanceOn); server.on("/balance_off", handleBalanceOff);
+  server.on("/charge_on", handleChargeOn);
+  server.on("/charge_off", handleChargeOff);
+  server.on("/discharge_on", handleDischargeOn);
+  server.on("/discharge_off", handleDischargeOff);
+  server.on("/balance_on", handleBalanceOn);
+  server.on("/balance_off", handleBalanceOff);
 
   server.begin();
   Serial.println("Web Server started");
@@ -818,8 +903,15 @@ void loop() {
     lastUpdate = millis();
     // Periodically refresh data types if not yet parsed
     if (pNotifyCharacteristic) {
-      if (!parsesettings) writeRegister(0x96, 0, 0);
-      else if (!parseinfo) writeRegister(0x97, 0, 0);
+      if (!parsesettings) {
+        writeRegister(0x96, 0, 0);
+        delay(1000);
+      }
+
+      else if (!parseinfo) {
+        writeRegister(0x97, 0, 0);
+        delay(1000);
+      }
     }
   }
 }
